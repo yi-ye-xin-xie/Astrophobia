@@ -11,7 +11,6 @@ config_version=5
 [application]
 
 config/name="Astrophobia"
-run/main_scene="uid://d2yov3mtq0ye3"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
