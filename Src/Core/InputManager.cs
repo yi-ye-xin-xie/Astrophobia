@@ -8,9 +8,9 @@ public partial class InputManager : Node
     private Vector2 _ScrollWheelThisFrame;
     public override void _Process(double delta)
     {
-        InputBus.MoveInput = Input.GetVector("MoveForward", "MoveBackward", "MoveLeft", "MoveRight");
-        InputBus.MouseMotion.Invoke(_MouseMotionThisFrame);
-        InputBus.ScrollWheel.Invoke(_ScrollWheelThisFrame);
+        InputBus.MoveInput = Input.GetVector("MoveLeft", "MoveRight", "MoveForward", "MoveBackward");
+        InputBus.RisaMouseMotion(_MouseMotionThisFrame);
+        InputBus.RisaScrollWheel(_ScrollWheelThisFrame);
         _MouseMotionThisFrame = Vector2.Zero;
         _ScrollWheelThisFrame = Vector2.Zero;
     }

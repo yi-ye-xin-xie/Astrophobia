@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://do2rycrkywiu"]
+
+[node name="MultiplayerMenu" type="Control" unique_id=140372304]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1420489143]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 82.0
+offset_bottom = 111.0
+
+[node name="Join" type="Button" parent="VBoxContainer" unique_id=148646550]
+layout_mode = 2
+text = "加入游戏"
+
+[node name="Host" type="Button" parent="VBoxContainer" unique_id=34930393]
+layout_mode = 2
+text = "主持游戏"
+
+[node name="Disconnected" type="Button" parent="VBoxContainer" unique_id=931959518]
+layout_mode = 2
+text = "断开连接"

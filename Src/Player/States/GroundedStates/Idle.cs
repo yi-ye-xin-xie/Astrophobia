@@ -8,25 +8,18 @@ public partial class Idle : GroundedBase
     public override void Enter(Type from)
     {
         base.Enter(from);
-    }
-
-    public override void Exit()
-    {
-        base.Exit();
+        Context.Anim.Travel("Idle01");
     }
 
     public override void Update(double delta)
     {
         base.Update(delta);
+        Context.Velocity = Context.Velocity.MoveToward(Vector3.Zero, Context.MoveDecel * (float)delta);
     }
-
     public override void TrySwitch(double delta)
     {
         base.TrySwitch(delta);
+        if(Context.MoveInput != Vector2.Zero) Owner.Change<Move>();
     }
 
-    public override void PhysicsUpdate(double delta)
-    {
-        base.PhysicsUpdate(delta);
-    }
 }

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c5gswjyx7ls0g"]
+
+[ext_resource type="PackedScene" uid="uid://bc4wj2sma8hve" path="res://Prefabs/player.tscn" id="1_kwblh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kwblh"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_wkehv"]
+sky_material = SubResource("ProceduralSkyMaterial_kwblh")
+
+[sub_resource type="Environment" id="Environment_ygaiq"]
+background_mode = 2
+sky = SubResource("Sky_wkehv")
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_gvg86"]
+
+[node name="Main" type="Node3D" unique_id=1587930127]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=52227889]
+environment = SubResource("Environment_ygaiq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=221124413]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=869152986 instance=ExtResource("1_kwblh")]
+MoveAccel = 25.0
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1349021192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=860113688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
+mesh = SubResource("BoxMesh_gvg86")
