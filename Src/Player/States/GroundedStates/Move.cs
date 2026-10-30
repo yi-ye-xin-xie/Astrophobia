@@ -5,65 +5,40 @@ namespace Astrophobia.Player;
 
 public class Move : GroundedBase
 {
-    private const string PosA = "parameters/Move/Move/blend_position";
-    private const string PosB = "parameters/Move/MoveFlip/blend_position";
-    private const string BlendAmount = "parameters/Move/FlipBlend/blend_amount";
-    const float FlipTime = 0.3f;
-    private float FlipDotThreshold = -0.38f;
-        
-    private static float _currentAngle;
-    private float _currentRadius = 1;
-    private const float AngleRate = 8f;
-    
-    Vector2 _lastDir = Vector2.Zero;
+    // 换键防抖：A/D 同时按住，或快速换键时，MoveInput 会瞬间变成 (0,0)。
+    // 若立刻切 Idle，紧接着松手又切回 Move，动画树会先做 0.3s 的 Move->Idle01 淡出；
+    // 而重新进入时 Init() 的对齐写入正好落在这段淡出还没结束的时候（Move 仍有约 90% 权重），
+    // 表现为人物"莫名其妙地一帧扭 180°"，并且之后还要站着滑行 0.3s 才恢复走路
+    // （当时逐帧日志显示：每次离开 Move 都在 0.3s 后才回来）。
+    // 因此短暂的空输入先留在 Move 里（这段期间只减速），超过这个时间才真的切 Idle。
+    private const float IdleDelay = 0.08f;
+    private float _noInputTime;
+
     public override void Enter(Type from)
     {
         base.Enter(from);
-        Context.Anim.Travel("Move");
-        _currentAngle = Context.MoveInput.Angle(); 
-        _lastDir = Context.MoveInput.Normalized();
+        _noInputTime = 0f;
+        Context.AnimABBlender.Init("Move", Context.MoveInput);
     }
 
     public override void Update(double delta)
     {
         base.Update(delta);
-        
-        Vector2 dir = Context.MoveInput.Normalized();
-        if (_lastDir != Vector2.Zero && _lastDir.Dot(dir) < FlipDotThreshold)
-        {
-            GD.Print("角度过大，使用交叉淡入");
-            Context.MoveFlipTarget = !Context.MoveFlipTarget;
-            _currentAngle = dir.Angle();
-        }
-        _lastDir = dir;
-        Context.AnimTarge = GetAnimBlandPos(delta);
-        Context.AnimTree.Set(Context.MoveFlipTarget ? PosB : PosA, Context.AnimTarge);
-        Context.MoveFlipAmount = Mathf.MoveToward(Context.MoveFlipAmount, (Context.MoveFlipTarget ? 1:0), (float)delta / FlipTime);
-        Context.AnimTree.Set(BlendAmount, Context.MoveFlipAmount);
+        _noInputTime = Context.MoveInput == Vector2.Zero ? _noInputTime + (float)delta : 0f;
+        Context.AnimABBlender.Update((float)delta, Context.MoveInput);
     }
 
     public override void PhysicsUpdate(double delta)
     {
         base.PhysicsUpdate(delta);
-        var target = Context.GetMoveDirection() * Context.Speed; // 目标速度 = 方向 x 最大速度
+        var target = Context.GetMoveDirection() * Context.WalkSpeed; // 目标速度 = 方向 x 最大速度
         Context.Velocity = Context.Velocity.MoveToward(target, Context.MoveAccel * (float)delta); // 朝目标速度加速
-    }
+    }   
 
     override public void TrySwitch(double delta)
     {
         base.TrySwitch(delta);
-        if(Context.MoveInput == Vector2.Zero) Owner.Change<Idle>();
-    }
-
-    Vector2 GetAnimBlandPos(double delta)
-    {
-        float Angle = Context.MoveInput.Angle();
-        float diff = Mathf.Wrap(Angle - _currentAngle, -Mathf.Pi, Mathf.Pi);
-        _currentAngle += diff * (1f - Mathf.Exp(-AngleRate * (float)delta));
-        _currentRadius += (1f - _currentRadius) * (1f - Mathf.Exp(-4f * (float)delta));
-        var blend = new Vector2(
-            Mathf.Cos(_currentAngle) * _currentRadius,
-            Mathf.Sin(_currentAngle) * _currentRadius);
-        return blend;
+        // 短暂的空输入(换键间隙)不切 Idle；超过防抖时间才切，保证松开后能快速停下
+        if (_noInputTime > IdleDelay) Owner.Change<Idle>();
     }
 }
