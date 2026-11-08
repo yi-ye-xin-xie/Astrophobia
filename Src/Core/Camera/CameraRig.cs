@@ -5,6 +5,8 @@ namespace Astrophobia.Camera;
 public partial class CameraRig : Node3D
 {
     [Export] public float BlendTime = 0.25f;
+    [Export] public Tween.TransitionType TransitionType;
+    [Export] public Tween.EaseType EaseType;
     [Export] public StringName Id;
     [Export] public float Fov = 75f;
     [Export] public float Size = 10f;              // 正交投影用
@@ -24,12 +26,12 @@ public partial class CameraRig : Node3D
     public override void _Ready()
     {
         base._Ready();
-        CameraManager.Register(RigId, this);
+        CameraHelper.Register(RigId, this);
     }
 
     public override void _ExitTree()
     {
-        CameraManager.Unregister(RigId);
+        CameraHelper.Unregister(RigId);
         base._ExitTree();
     }
 }
