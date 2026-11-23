@@ -6,12 +6,12 @@ using SysBus = Astrophobia.SystemBus.SystemBus;
 namespace Astrophobia.Player;
 
 /// <summary>
-/// 第一人称机位。继承 <see cref="CameraRig"/>，只负责两件事：
+/// 第一人称机位。继承 <see cref="CameraMount"/>，只负责两件事：
 /// 1. 用 One Euro 滤波跟随头部节点，滤掉动画抖动；
 /// 2. 吃鼠标输入，维护 yaw / pitch。
-/// 相机的实际渲染由 <see cref="CameraManager"/> 读取 <see cref="CameraRig.ViewTransform"/> 完成。
+/// 相机的实际渲染由 <see cref="CameraManager"/> 读取 <see cref="CameraMount.ViewTransform"/> 完成。
 /// </summary>
-public partial class PlayerCamera : CameraRig
+public partial class PlayerCamera : CameraMount
 {
     // ───────────────────────── 可调参数（检视面板） ─────────────────────────
 
@@ -62,6 +62,7 @@ public partial class PlayerCamera : CameraRig
 
     public override void _Ready()
     {
+        if(!IsMultiplayerAuthority()) return;
         base._Ready();                          // 注册到 CameraManager
 
         // 有目标才做位置滤波，此时必须脱离父级，自己写世界坐标；
@@ -90,6 +91,7 @@ public partial class PlayerCamera : CameraRig
 
     public override void _Process(double delta)
     {
+        if(!IsMultiplayerAuthority()) return;
         if (!IsActive)
         {
             _mouseDelta = Vector2.Zero;         // 非活动时丢弃输入，避免切回来时突然甩一下

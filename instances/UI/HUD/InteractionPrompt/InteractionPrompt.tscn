@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cv10atcvc0mmd"]
+
+[ext_resource type="Script" uid="uid://dajh8wunvu1fv" path="res://Src/Core/Interaction/InteractableHud.cs" id="1_a4ied"]
+[ext_resource type="Texture2D" uid="uid://ba34qvuby5x1" path="res://Assets/ArtWork/Textures/选择框.png" id="2_1femc"]
+
+[node name="InteractionPrompt" type="Control" unique_id=1015414226 node_paths=PackedStringArray("_rect", "_interactionData", "_actionList", "_cursor")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_a4ied")
+_rect = NodePath("Selection Box")
+_interactionData = NodePath("Selection Box/InteractionData/ActionList")
+_actionList = NodePath("Selection Box/InteractionActionList/ActionList")
+_cursor = NodePath("Selection Box/Cursor")
+_rowHeightRatio = 0.5
+
+[node name="Selection Box" type="NinePatchRect" parent="." unique_id=1204576001]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+offset_left = 105.0
+offset_right = 205.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_1femc")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="Cursor" type="Label" parent="Selection Box" unique_id=1855167376]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 5.0
+offset_top = 10.5
+offset_right = 14.0
+offset_bottom = 33.5
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 15
+text = ">"
+vertical_alignment = 1
+
+[node name="InteractionActionList" type="ScrollContainer" parent="Selection Box" unique_id=891481674]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_right = 115.0
+grow_horizontal = 0
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="ActionList" type="VBoxContainer" parent="Selection Box/InteractionActionList" unique_id=1074270647]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="InteractionData" type="ScrollContainer" parent="Selection Box" unique_id=1788462712]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1.0
+offset_left = -105.0
+offset_right = -5.0
+grow_horizontal = 0
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="ActionList" type="VBoxContainer" parent="Selection Box/InteractionData" unique_id=1397573574]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="." unique_id=690711910]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+offset_transform_enabled = true

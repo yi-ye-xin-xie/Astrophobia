@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://c5gswjyx7ls0g"]
 
-[ext_resource type="PackedScene" uid="uid://bc4wj2sma8hve" path="res://Prefabs/player.tscn" id="1_kwblh"]
+[ext_resource type="PackedScene" uid="uid://do2rycrkywiu" path="res://instances/UI/MultiplayerMenu.tscn" id="1_ygaiq"]
+[ext_resource type="Script" uid="uid://bcuuj8yhxu0ck" path="res://Test.cs" id="2_ygaiq"]
+[ext_resource type="Script" uid="uid://e5rkve4u8i7r" path="res://Src/Core/Camera/CameraMount.cs" id="3_ygaiq"]
+[ext_resource type="PackedScene" path="res://instances/Interaction/InteractionTestObject.tscn" id="4_interaction_test"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kwblh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,7 +19,19 @@ glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_gvg86"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_kwblh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wkehv"]
+line_spacing = 0.0
+font_size = 200
+
+[sub_resource type="LabelSettings" id="LabelSettings_ygaiq"]
+line_spacing = 0.0
+font_size = 32
+
 [node name="Main" type="Node3D" unique_id=1587930127]
+
+[node name="MultiplayerMenu" parent="." unique_id=140372304 instance=ExtResource("1_ygaiq")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=52227889]
 environment = SubResource("Environment_ygaiq")
@@ -25,12 +40,78 @@ environment = SubResource("Environment_ygaiq")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Player" parent="." unique_id=869152986 instance=ExtResource("1_kwblh")]
-MoveAccel = 25.0
-
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1349021192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 2)
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=860113688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
 mesh = SubResource("BoxMesh_gvg86")
+
+[node name="InteractionTestObject" parent="." unique_id=1929036158 instance=ExtResource("4_interaction_test")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.5)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1353757246 node_paths=PackedStringArray("MainText", "Text")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+script = ExtResource("2_ygaiq")
+MainText = NodePath("../Control/Label")
+Text = NodePath("../Control/Label2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2091129092]
+shape = SubResource("BoxShape3D_kwblh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1235476626]
+mesh = SubResource("BoxMesh_gvg86")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=932764735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+script = ExtResource("3_ygaiq")
+Id = &"Test"
+Fov = 100.0
+
+[node name="Control" type="Control" parent="." unique_id=212888598]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1985309392]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -137.5
+offset_right = 400.0
+offset_bottom = 137.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "测试场地"
+label_settings = SubResource("LabelSettings_wkehv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Control" unique_id=971787993]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = 56.0
+offset_right = 280.0
+offset_bottom = 144.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "只 是 一 片 虚 空 与 一 个  孤 单 的  方 块"
+label_settings = SubResource("LabelSettings_ygaiq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1289383124]
+_spawnable_scenes = PackedStringArray("uid://bc4wj2sma8hve")
+spawn_path = NodePath("../Players")
+
+[node name="Players" type="Node" parent="." unique_id=350652992]

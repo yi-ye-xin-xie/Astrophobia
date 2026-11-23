@@ -1,5 +1,3 @@
-using Godot;
-using System;
 using Astrophobia.BuffManage;
 
 public partial class BuffBase

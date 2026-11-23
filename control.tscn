@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://bl8wwg8fo52a1"]
+
+[ext_resource type="Texture2D" uid="uid://beywevwsjpxkq" path="res://Assets/ArtWork/Textures/95624151C5E47B7B254ED4D22B2DA29B.png" id="1_0fbet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtu10"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(174, 190, 253, 466)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rr3y7"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(240, 8, 124, 179)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee4bf"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(167, 666, 128, 285)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fj5cn"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(176, 959, 101, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iy58a"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(172, 1220, 96, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fbet"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(167, 666, 128, 285)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62e2m"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(176, 959, 101, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbped"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(172, 1220, 96, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6a6wx"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(65, 222, 104, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sky72"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(50, 432, 68, 131)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ytqx"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(46, 574, 67, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxugv"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(65, 222, 104, 205)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eh0v1"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(50, 432, 68, 131)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_am1vj"]
+atlas = ExtResource("1_0fbet")
+region = Rect2(46, 574, 67, 176)
+
+[node name="Control" type="Control" unique_id=1364145085]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="躯干" type="TextureRect" parent="." unique_id=1673466772]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 180.0
+offset_right = 259.0
+offset_bottom = 646.0005
+texture = SubResource("AtlasTexture_qtu10")
+
+[node name="头" type="TextureRect" parent="躯干" unique_id=708546531]
+layout_mode = 0
+offset_left = 69.0
+offset_top = -175.0
+offset_right = 193.00012
+offset_bottom = 4.0
+texture = SubResource("AtlasTexture_rr3y7")
+
+[node name="右大腿" type="TextureRect" parent="躯干" unique_id=1243908467]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 410.0
+offset_right = 263.0
+offset_bottom = 695.0
+texture = SubResource("AtlasTexture_ee4bf")
+flip_h = true
+
+[node name="右小腿" type="TextureRect" parent="躯干/右大腿" unique_id=1988355941]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 285.0
+offset_right = 121.0
+offset_bottom = 541.0
+texture = SubResource("AtlasTexture_fj5cn")
+flip_h = true
+
+[node name="右脚" type="TextureRect" parent="躯干/右大腿/右小腿" unique_id=904200529]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 260.0
+offset_right = 106.0
+offset_bottom = 345.0
+texture = SubResource("AtlasTexture_iy58a")
+flip_h = true
+
+[node name="左大腿" type="TextureRect" parent="躯干" unique_id=1229391401]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 410.0
+offset_right = 123.0
+offset_bottom = 695.0001
+texture = SubResource("AtlasTexture_0fbet")
+
+[node name="左小腿" type="TextureRect" parent="躯干/左大腿" unique_id=460352575]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 285.0
+offset_right = 108.0
+offset_bottom = 541.0
+texture = SubResource("AtlasTexture_62e2m")
+
+[node name="左脚" type="TextureRect" parent="躯干/左大腿/左小腿" unique_id=1944438405]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 260.0
+offset_right = 91.0
+offset_bottom = 345.0
+texture = SubResource("AtlasTexture_kbped")
+
+[node name="左大臂" type="TextureRect" parent="躯干" unique_id=1343942019]
+layout_mode = 0
+offset_left = -70.0
+offset_top = 30.0
+offset_right = 34.0
+offset_bottom = 235.0
+texture = SubResource("AtlasTexture_6a6wx")
+
+[node name="左小臂" type="TextureRect" parent="躯干/左大臂" unique_id=332014053]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 200.0
+offset_right = 53.0
+offset_bottom = 331.00003
+texture = SubResource("AtlasTexture_sky72")
+
+[node name="左手" type="TextureRect" parent="躯干/左大臂/左小臂" unique_id=134843194]
+layout_mode = 0
+offset_top = 135.0
+offset_right = 67.0
+offset_bottom = 311.0
+texture = SubResource("AtlasTexture_0ytqx")
+
+[node name="右大臂" type="TextureRect" parent="躯干" unique_id=801883508]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 30.0
+offset_right = 324.00003
+offset_bottom = 235.0
+texture = SubResource("AtlasTexture_pxugv")
+flip_h = true
+
+[node name="右小臂" type="TextureRect" parent="躯干/右大臂" unique_id=1106281676]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 118.0
+offset_bottom = 331.00003
+texture = SubResource("AtlasTexture_eh0v1")
+flip_h = true
+
+[node name="右手" type="TextureRect" parent="躯干/右大臂/右小臂" unique_id=858427178]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 135.0
+offset_right = 72.0
+offset_bottom = 311.0
+texture = SubResource("AtlasTexture_am1vj")
+flip_h = true

@@ -40,5 +40,9 @@ public class Move : GroundedBase
         base.TrySwitch(delta);
         // 短暂的空输入(换键间隙)不切 Idle；超过防抖时间才切，保证松开后能快速停下
         if (_noInputTime > IdleDelay) Owner.Change<Idle>();
+        if (Context.IsRunning)
+        {
+            Owner.Change<Run>();
+        }
     }
 }

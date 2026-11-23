@@ -11,24 +11,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9f3822df-18e2-494b-b2ad-5c7cae594af0" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/Src/Player/States/GroundedStates/Move.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Astrophobia/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Astrophobia/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Agents.md" beforeDir="false" afterPath="$PROJECT_DIR$/Agents.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Idle01.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Idle01.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Idle02.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Idle02.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_Backward.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_Backward.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_BackwardLeft.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_BackwardLeft.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_BackwardRight.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_BackwardRight.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_Forward.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_Forward.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_ForwardLeft.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_ForwardLeft.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_ForwardRight.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_ForwardRight.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_Left.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_Left.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Animations/Walk01_Right.res" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Animations/Walk01_Right.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Src/Core/GameSystemBus.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Src/Core/GameSystemBus.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Src/Core/InputManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Src/Core/InputManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Src/Player/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Src/Player/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Src/Player/States/GroundedStates/Idle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Src/Player/States/GroundedStates/Idle.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/project.godot" beforeDir="false" afterPath="$PROJECT_DIR$/project.godot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Main.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Main.tscn" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Astrophobia.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Astrophobia.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,14 +33,105 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/../Astrophobia-Error/Scripts/Player/PlayerCamera.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$USER_HOME$/AppData/Local/Temp/SourceGeneratedDocuments/BEDB75D54BCF362943BAF346/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Astrophobia.Interaction.InteractionDetector_ScriptMethods.generated.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/ILViewer/e4ca66d491e14e38be07a5c1fea8846b5e00/a3/a1710250/0200000Bpdb3.il" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/ILViewer/f39de314257d44bb91a9c7310664cf4111200/04/e28e099e/0200000Epdb16.il" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/011c9b9ac1804fe88104e9758445ab225a7800/0f/2fe2ea8a/StringName.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/011c9b9ac1804fe88104e9758445ab225a7800/77/579c7bcc/Vector2.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/011c9b9ac1804fe88104e9758445ab225a7800/9f/2181fa88/Callable.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/57ad5a60e2d1c1770cee05a6dc42e5e98864c68d91bb576e9e975f4dabb14/Label.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/5ff34392c66347495e7523ce6f97320d259c924a11ee9dcbbb7812b9cb172/GD_constants.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/605dad99432e56c07e7685f1fd76ac210db3e32e78bac3cff85a1b51b982e27/Camera3D.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/6f7c864e5dc34b4273776aed9bd84122db8bd56697216d14da3ae529ff5a39f/Int64.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/8645643b1bd931697e9b08967cf46c36f18977fc6d4751a413090e05078aa47/Tween.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/a549a8fecd17cb9ef22f45d2267be6db13395adea7c19a67c56b898e087e7/AnimationNodeStateMachinePlayback.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/cd2081581a57397285b1beba7fc14bdbc61c89e3ac09a962676d880d9dd3c/Node.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../Astrophobia-Error/Scripts/Core/Interaction/IInteractable.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../Astrophobia-Error/Scripts/Core/Interaction/InteractableObject.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../Astrophobia-Error/Scripts/Core/Interaction/InteractionDetector.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../Astrophobia-Error/Scripts/Core/Interaction/InteractionPromptHUD.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../Astrophobia-Error/Scripts/Core/Interaction/Object/DoorTest.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../Astrophobia-Error/Scripts/Player/PlayerCamera.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/BuffManage/BuffBase.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/BuffManage/BuffManage.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/CacheManage/GameDatabase.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/CacheManage/Registry.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/Camera/CameraHelper.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Src/Core/FiniteStateMachine/State.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/FiniteStateMachine/StateMachine.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Src/Core/GameSystemBus.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/Health/HealthBuffBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Src/Core/InputManager.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/Interaction/InteractionDetector.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/Interaction/InteractionObject.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Core/Multiplayer/MultiplayerManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Src/Player/Player.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Src/Player/PlayerCamera.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Src/Player/States/GroundedStates/Move.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0636709300225014E-41" />
+      <entry key="MS500" value="6.456574779695902E-9" />
+      <entry key="S2" value="0.013584791718023853" />
+      <entry key="S5" value="0.32772452859857637" />
+      <entry key="S10" value="0.9920712600796162" />
+      <entry key="S30" value="2.6910749459155867" />
+      <entry key="S60" value="4.817655907729017" />
+      <entry key="M2" value="7.838954358499466" />
+      <entry key="M5" value="14.86422238910931" />
+      <entry key="M10" value="26.92131667490455" />
+      <entry key="M15" value="38.12203810112987" />
+      <entry key="M30" value="64.04709453098359" />
+      <entry key="H1" value="104.50120876334515" />
+      <entry key="H2" value="191.91792374809827" />
+      <entry key="H4" value="337.01768151716266" />
+      <entry key="D1" value="641.4911337136407" />
+      <entry key="W1" value="727.319762503965" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.000000002440798" />
+      <entry key="MS500" value="1.0190665719690724" />
+      <entry key="S2" value="1.4759405622534456" />
+      <entry key="S5" value="2.1097695896754414" />
+      <entry key="S10" value="2.7777763071627066" />
+      <entry key="S30" value="5.232774544604206" />
+      <entry key="S60" value="8.390387903026713" />
+      <entry key="M2" value="12.973142147807746" />
+      <entry key="M5" value="22.78863852022502" />
+      <entry key="M10" value="35.72917052121701" />
+      <entry key="M15" value="46.11615955022448" />
+      <entry key="M30" value="68.45037479327888" />
+      <entry key="H1" value="101.92060968205038" />
+      <entry key="H2" value="164.6501661113156" />
+      <entry key="H4" value="254.6947425173287" />
+      <entry key="D1" value="424.33231230662926" />
+      <entry key="W1" value="469.775775711104" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.018453010334836425" />
+      <entry key="MS500" value="0.4504523731409085" />
+      <entry key="S2" value="1.04402709582607" />
+      <entry key="S5" value="2.069188439478656" />
+      <entry key="S10" value="3.4863773923849837" />
+      <entry key="S30" value="7.708704951561643" />
+      <entry key="S60" value="13.015539643425738" />
+      <entry key="M2" value="20.65148469750481" />
+      <entry key="M5" value="37.527172041224155" />
+      <entry key="M10" value="62.544903694285736" />
+      <entry key="M15" value="84.14488264899904" />
+      <entry key="M30" value="132.42659842870685" />
+      <entry key="H1" value="206.36940042048175" />
+      <entry key="H2" value="356.5265077336195" />
+      <entry key="H4" value="591.6805162569201" />
+      <entry key="D1" value="1065.814591467788" />
+      <entry key="W1" value="1197.0941369670006" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7,
   &quot;fromUser&quot;: false
@@ -82,8 +159,13 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;gdscript.settings.GdSettingsConfigurable&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.build.godotPlugin&quot;,
     &quot;附加到进程.10756:CrossDeviceService.executor&quot;: &quot;Debug&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/新建临时文件&quot;: [
+      &quot;C#&quot;
+    ]
   }
 }</component>
   <component name="RunManager" selected=".NET 可执行文件.Editor">
@@ -159,7 +241,11 @@
     <MESSAGE value="编写了通用状态机" />
     <MESSAGE value="添加了测试用人物模型与动画" />
     <MESSAGE value="编写了玩家状态机的基础，并删除了测试场景" />
-    <option name="LAST_COMMIT_MESSAGE" value="编写了玩家状态机的基础，并删除了测试场景" />
+    <MESSAGE value="修正了动画系统的问题" />
+    <MESSAGE value="编写了基础的buff系统" />
+    <MESSAGE value="将Move的双混合拆分为可复用类" />
+    <MESSAGE value="重构了相机逻辑" />
+    <option name="LAST_COMMIT_MESSAGE" value="重构了相机逻辑" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -2,7 +2,7 @@ using Godot;
 
 namespace Astrophobia.Camera;
 
-public partial class CameraRig : Node3D
+public partial class CameraMount : Node3D
 {
     [Export] public float BlendTime = 0.25f;
     [Export] public Tween.TransitionType TransitionType;
@@ -17,7 +17,7 @@ public partial class CameraRig : Node3D
     [Export] public Environment Environment;
     [Export(PropertyHint.Layers3DRender)] public uint CullMask = 0xFFFFFFFF;
 
-    public StringName RigId => Id.IsEmpty ? Name : Id;
+    public StringName MountId => Id.IsEmpty ? Name : Id;
 
     // manager 每帧读这两个
     public Transform3D ViewTransform => GlobalTransform;
@@ -26,12 +26,12 @@ public partial class CameraRig : Node3D
     public override void _Ready()
     {
         base._Ready();
-        CameraHelper.Register(RigId, this);
+        CameraHelper.Register(MountId, this);
     }
 
     public override void _ExitTree()
     {
-        CameraHelper.Unregister(RigId);
+        CameraHelper.Unregister(MountId);
         base._ExitTree();
     }
 }

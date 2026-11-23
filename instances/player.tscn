@@ -1,0 +1,473 @@
+[gd_scene format=3 uid="uid://bc4wj2sma8hve"]
+
+[ext_resource type="Script" uid="uid://5ycro2irilkq" path="res://Src/Player/Player.cs" id="1_acf7d"]
+[ext_resource type="PackedScene" uid="uid://cv10atcvc0mmd" path="res://instances/UI/HUD/InteractionPrompt/InteractionPrompt.tscn" id="2_glpru"]
+[ext_resource type="PackedScene" uid="uid://b8xabse1a7y3e" path="res://Assets/ArtWork/Models/Godot测试角色模型&动画.glb" id="2_s2pui"]
+[ext_resource type="Script" uid="uid://b154upfyisj07" path="res://Src/Core/Interaction/InteractionDetector.cs" id="3_5iyaj"]
+[ext_resource type="Script" uid="uid://bgio7akv5wp3u" path="res://Src/Player/PlayerCamera.cs" id="3_acf7d"]
+[ext_resource type="Animation" uid="uid://1d7r1tx2rlyg" path="res://Assets/Animations/Fall01.res" id="3_ba8jc"]
+[ext_resource type="Animation" uid="uid://cf4ag6qngr12o" path="res://Assets/Animations/BAKED__Bind_Rest_T_Pose.res" id="3_xj0tm"]
+[ext_resource type="Animation" uid="uid://cugupu4d5tukk" path="res://Assets/Animations/Idle01.res" id="6_ob8dk"]
+[ext_resource type="Animation" uid="uid://mfp4o5qnml55" path="res://Assets/Animations/Idle01-Idle02.res" id="7_faewp"]
+[ext_resource type="Animation" uid="uid://cutnhxgxgs6ar" path="res://Assets/Animations/Idle02.res" id="8_da5es"]
+[ext_resource type="Animation" uid="uid://1346s7iwxwbv" path="res://Assets/Animations/Idle02-Idle01.res" id="9_375py"]
+[ext_resource type="Animation" uid="uid://6fpnhobv7cd5" path="res://Assets/Animations/Jump01.res" id="10_3rsih"]
+[ext_resource type="Animation" uid="uid://bolg77qkig0n6" path="res://Assets/Animations/Jump01 - Begin.res" id="11_6qop4"]
+[ext_resource type="Animation" uid="uid://bcegmewa6uiri" path="res://Assets/Animations/Jump01 - Land.res" id="12_km78l"]
+[ext_resource type="Animation" uid="uid://bctu1eb0jp1ev" path="res://Assets/Animations/Run01_Backward.res" id="13_v447a"]
+[ext_resource type="Animation" uid="uid://bmsm14txbqxww" path="res://Assets/Animations/Run01_BackwardLeft.res" id="14_3c3ic"]
+[ext_resource type="Animation" uid="uid://drct6jcwbkmv7" path="res://Assets/Animations/Run01_BackwardRight.res" id="15_abtri"]
+[ext_resource type="Animation" uid="uid://fv56k285n51b" path="res://Assets/Animations/Run01_Forward.res" id="16_nvkvw"]
+[ext_resource type="Animation" uid="uid://bkj4gxxkvvt77" path="res://Assets/Animations/Run01_ForwardLeft.res" id="17_wy7bf"]
+[ext_resource type="Animation" uid="uid://ds8sls8w3nt8j" path="res://Assets/Animations/Run01_ForwardRight.res" id="18_of3e5"]
+[ext_resource type="Animation" uid="uid://d1r7th34ooidu" path="res://Assets/Animations/Run01_Left.res" id="19_bskuj"]
+[ext_resource type="Animation" uid="uid://cns3atjjtkt0a" path="res://Assets/Animations/Run01_Right.res" id="20_is11r"]
+[ext_resource type="Animation" uid="uid://clk7f5fix5ej" path="res://Assets/Animations/Sprint01_Forward.res" id="21_6oobh"]
+[ext_resource type="Animation" uid="uid://vsdnxbsdpdnn" path="res://Assets/Animations/Sprint01_ForwardLeft.res" id="22_iw52j"]
+[ext_resource type="Animation" uid="uid://dwjeku5t2y7kx" path="res://Assets/Animations/Sprint01_ForwardRight.res" id="23_70pgm"]
+[ext_resource type="Animation" uid="uid://d5ayb4uij2qu" path="res://Assets/Animations/Sprint01_Left.res" id="24_vde2o"]
+[ext_resource type="Animation" uid="uid://cbaupi4apfbat" path="res://Assets/Animations/Sprint01_Right.res" id="25_ntesv"]
+[ext_resource type="Animation" uid="uid://djlsh2q7fyqya" path="res://Assets/Animations/Talk01.res" id="26_u81v3"]
+[ext_resource type="Animation" uid="uid://b44coeb0bg5o" path="res://Assets/Animations/Turn01_Left.res" id="27_7mgnq"]
+[ext_resource type="Animation" uid="uid://dej4xg72rue0n" path="res://Assets/Animations/Turn01_Right.res" id="28_pr31v"]
+[ext_resource type="Animation" uid="uid://c0rwjoy0mg8lh" path="res://Assets/Animations/Walk01_Backward.res" id="29_nxvyj"]
+[ext_resource type="Animation" uid="uid://tw3g2gmwi80a" path="res://Assets/Animations/Walk01_BackwardLeft.res" id="30_nkjwp"]
+[ext_resource type="Animation" uid="uid://bb4jn6q35yage" path="res://Assets/Animations/Walk01_BackwardRight.res" id="31_gymre"]
+[ext_resource type="Animation" uid="uid://dmfcuq5hut1dl" path="res://Assets/Animations/Walk01_Forward.res" id="32_lufy3"]
+[ext_resource type="Animation" uid="uid://bs7ohfbdkwbx1" path="res://Assets/Animations/Walk01_ForwardLeft.res" id="33_p248x"]
+[ext_resource type="Animation" uid="uid://bddipjkeoyhip" path="res://Assets/Animations/Walk01_ForwardRight.res" id="34_rlild"]
+[ext_resource type="Animation" uid="uid://d0p18ip18o17x" path="res://Assets/Animations/Walk01_Left.res" id="35_cqtoq"]
+[ext_resource type="Animation" uid="uid://cvnxmqv6u5xnf" path="res://Assets/Animations/Walk01_Right.res" id="36_35hf2"]
+[ext_resource type="Script" uid="uid://br36bl78brygl" path="res://Src/Core/Camera/CameraManager.cs" id="36_s2pui"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dq2sv"]
+radius = 0.22753906
+height = 1.8305786
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7tqde"]
+animation = &"Player/Idle01"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_jxrwi"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s2pui"]
+animation = &"Player/Walk01_Forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_acf7d"]
+animation = &"Player/Walk01_Backward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0srn8"]
+animation = &"Player/Walk01_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ba8jc"]
+animation = &"Player/Walk01_Right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_131b1"]
+animation = &"Player/Walk01_ForwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qelst"]
+animation = &"Player/Walk01_ForwardRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ob8dk"]
+animation = &"Player/Walk01_BackwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_faewp"]
+animation = &"Player/Walk01_BackwardRight"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_da5es"]
+sync_mode = 3
+cyclic_length = 0.833
+blend_point_0/node = SubResource("AnimationNodeAnimation_s2pui")
+blend_point_0/pos = Vector2(0, -1)
+blend_point_0/name = &"Forward"
+blend_point_1/node = SubResource("AnimationNodeAnimation_acf7d")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"Backward"
+blend_point_2/node = SubResource("AnimationNodeAnimation_0srn8")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_2/name = &"Left"
+blend_point_3/node = SubResource("AnimationNodeAnimation_ba8jc")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"Right"
+blend_point_4/node = SubResource("AnimationNodeAnimation_131b1")
+blend_point_4/pos = Vector2(-0.71, -0.71)
+blend_point_4/name = &"ForwardLeft"
+blend_point_5/node = SubResource("AnimationNodeAnimation_qelst")
+blend_point_5/pos = Vector2(0.71, -0.71)
+blend_point_5/name = &"ForwardRight"
+blend_point_6/node = SubResource("AnimationNodeAnimation_ob8dk")
+blend_point_6/pos = Vector2(-0.71, 0.71)
+blend_point_6/name = &"BackwardLeft"
+blend_point_7/node = SubResource("AnimationNodeAnimation_faewp")
+blend_point_7/pos = Vector2(0.71, 0.71)
+blend_point_7/name = &"BackwardRight "
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_375py"]
+animation = &"Player/Walk01_Forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3rsih"]
+animation = &"Player/Walk01_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6qop4"]
+animation = &"Player/Walk01_Right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_km78l"]
+animation = &"Player/Walk01_Backward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_v447a"]
+animation = &"Player/Walk01_BackwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3c3ic"]
+animation = &"Player/Walk01_BackwardRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_abtri"]
+animation = &"Player/Walk01_ForwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nvkvw"]
+animation = &"Player/Walk01_ForwardRight"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_wy7bf"]
+sync_mode = 3
+cyclic_length = 0.833
+blend_point_0/node = SubResource("AnimationNodeAnimation_375py")
+blend_point_0/pos = Vector2(0, -1)
+blend_point_0/name = &"Forward"
+blend_point_1/node = SubResource("AnimationNodeAnimation_3rsih")
+blend_point_1/pos = Vector2(-1, 0)
+blend_point_1/name = &"Left"
+blend_point_2/node = SubResource("AnimationNodeAnimation_6qop4")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_2/name = &"Right"
+blend_point_3/node = SubResource("AnimationNodeAnimation_km78l")
+blend_point_3/pos = Vector2(0, 1)
+blend_point_3/name = &"Backward"
+blend_point_4/node = SubResource("AnimationNodeAnimation_v447a")
+blend_point_4/pos = Vector2(-0.71, 0.71)
+blend_point_4/name = &"BackwardLeft"
+blend_point_5/node = SubResource("AnimationNodeAnimation_3c3ic")
+blend_point_5/pos = Vector2(0.71, 0.71)
+blend_point_5/name = &"BackwardRight"
+blend_point_6/node = SubResource("AnimationNodeAnimation_abtri")
+blend_point_6/pos = Vector2(-0.71, -0.71)
+blend_point_6/name = &"ForwardLeft"
+blend_point_7/node = SubResource("AnimationNodeAnimation_nvkvw")
+blend_point_7/pos = Vector2(0.71, -0.71)
+blend_point_7/name = &"ForwardRight"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_of3e5"]
+graph_offset = Vector2(-511.33334, 138.66667)
+nodes/Blend/node = SubResource("AnimationNodeBlend2_jxrwi")
+nodes/Blend/position = Vector2(40, 80)
+nodes/PosA/node = SubResource("AnimationNodeBlendSpace2D_da5es")
+nodes/PosA/position = Vector2(-373.33334, 0)
+nodes/PosB/node = SubResource("AnimationNodeBlendSpace2D_wy7bf")
+nodes/PosB/position = Vector2(-373.33334, 226.66667)
+node_connections = [&"output", 0, &"Blend", &"Blend", 0, &"PosA", &"Blend", 1, &"PosB"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_s2pui"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_fwd_a"]
+animation = &"Player/Run01_Forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_bwd_a"]
+animation = &"Player/Run01_Backward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_left_a"]
+animation = &"Player/Run01_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_right_a"]
+animation = &"Player/Run01_Right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_fwdl_a"]
+animation = &"Player/Run01_ForwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_fwdr_a"]
+animation = &"Player/Run01_ForwardRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_bwdl_a"]
+animation = &"Player/Run01_BackwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_bwdr_a"]
+animation = &"Player/Run01_BackwardRight"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_run_a"]
+sync_mode = 3
+cyclic_length = 0.833
+blend_point_0/node = SubResource("AnimationNodeAnimation_run_fwd_a")
+blend_point_0/pos = Vector2(0, -1)
+blend_point_0/name = &"Forward"
+blend_point_1/node = SubResource("AnimationNodeAnimation_run_bwd_a")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"Backward"
+blend_point_2/node = SubResource("AnimationNodeAnimation_run_left_a")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_2/name = &"Left"
+blend_point_3/node = SubResource("AnimationNodeAnimation_run_right_a")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"Right"
+blend_point_4/node = SubResource("AnimationNodeAnimation_run_fwdl_a")
+blend_point_4/pos = Vector2(-0.71, -0.71)
+blend_point_4/name = &"ForwardLeft"
+blend_point_5/node = SubResource("AnimationNodeAnimation_run_fwdr_a")
+blend_point_5/pos = Vector2(0.71, -0.71)
+blend_point_5/name = &"ForwardRight"
+blend_point_6/node = SubResource("AnimationNodeAnimation_run_bwdl_a")
+blend_point_6/pos = Vector2(-0.71, 0.71)
+blend_point_6/name = &"BackwardLeft"
+blend_point_7/node = SubResource("AnimationNodeAnimation_run_bwdr_a")
+blend_point_7/pos = Vector2(0.71, 0.71)
+blend_point_7/name = &"BackwardRight "
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_fwd_b"]
+animation = &"Player/Run01_Forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_left_b"]
+animation = &"Player/Run01_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_right_b"]
+animation = &"Player/Run01_Right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_bwd_b"]
+animation = &"Player/Run01_Backward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_bwdl_b"]
+animation = &"Player/Run01_BackwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_bwdr_b"]
+animation = &"Player/Run01_BackwardRight"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_fwdl_b"]
+animation = &"Player/Run01_ForwardLeft"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run_fwdr_b"]
+animation = &"Player/Run01_ForwardRight"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_run_b"]
+sync_mode = 3
+cyclic_length = 0.833
+blend_point_0/node = SubResource("AnimationNodeAnimation_run_fwd_b")
+blend_point_0/pos = Vector2(0, -1)
+blend_point_0/name = &"Forward"
+blend_point_1/node = SubResource("AnimationNodeAnimation_run_left_b")
+blend_point_1/pos = Vector2(-1, 0)
+blend_point_1/name = &"Left"
+blend_point_2/node = SubResource("AnimationNodeAnimation_run_right_b")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_2/name = &"Right"
+blend_point_3/node = SubResource("AnimationNodeAnimation_run_bwd_b")
+blend_point_3/pos = Vector2(0, 1)
+blend_point_3/name = &"Backward"
+blend_point_4/node = SubResource("AnimationNodeAnimation_run_bwdl_b")
+blend_point_4/pos = Vector2(-0.71, 0.71)
+blend_point_4/name = &"BackwardLeft"
+blend_point_5/node = SubResource("AnimationNodeAnimation_run_bwdr_b")
+blend_point_5/pos = Vector2(0.71, 0.71)
+blend_point_5/name = &"BackwardRight"
+blend_point_6/node = SubResource("AnimationNodeAnimation_run_fwdl_b")
+blend_point_6/pos = Vector2(-0.71, -0.71)
+blend_point_6/name = &"ForwardLeft"
+blend_point_7/node = SubResource("AnimationNodeAnimation_run_fwdr_b")
+blend_point_7/pos = Vector2(0.71, -0.71)
+blend_point_7/name = &"ForwardRight"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_s2pui"]
+graph_offset = Vector2(-511.33334, 138.66667)
+nodes/Blend/node = SubResource("AnimationNodeBlend2_s2pui")
+nodes/Blend/position = Vector2(40, 80)
+nodes/PosA/node = SubResource("AnimationNodeBlendSpace2D_run_a")
+nodes/PosA/position = Vector2(-373.33334, 0)
+nodes/PosB/node = SubResource("AnimationNodeBlendSpace2D_run_b")
+nodes/PosB/position = Vector2(-373.33334, 226.66667)
+node_connections = [&"output", 0, &"Blend", &"Blend", 0, &"PosA", &"Blend", 1, &"PosB"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d13hf"]
+xfade_time = 0.2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jxrwi"]
+xfade_time = 0.3
+reset = false
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s2pui"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_acf7d"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0srn8"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_gvg86"]
+states/Idle01/node = SubResource("AnimationNodeAnimation_7tqde")
+states/Idle01/position = Vector2(519, 100)
+states/Move/node = SubResource("AnimationNodeBlendTree_of3e5")
+states/Move/position = Vector2(518.38684, 188)
+states/Run/node = SubResource("AnimationNodeBlendTree_s2pui")
+states/Run/position = Vector2(519.2579, 272.33334)
+transitions = ["Start", "Idle01", SubResource("AnimationNodeStateMachineTransition_d13hf"), "Idle01", "Move", SubResource("AnimationNodeStateMachineTransition_jxrwi"), "Move", "Idle01", SubResource("AnimationNodeStateMachineTransition_s2pui"), "Move", "Run", SubResource("AnimationNodeStateMachineTransition_acf7d"), "Run", "Move", SubResource("AnimationNodeStateMachineTransition_0srn8")]
+graph_offset = Vector2(229, 111)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hd1ga"]
+_data = {
+&"BAKED__Bind_Rest_T_Pose": ExtResource("3_xj0tm"),
+&"Fall01": ExtResource("3_ba8jc"),
+&"Idle01": ExtResource("6_ob8dk"),
+&"Idle01-Idle02": ExtResource("7_faewp"),
+&"Idle02": ExtResource("8_da5es"),
+&"Idle02-Idle01": ExtResource("9_375py"),
+&"Jump01": ExtResource("10_3rsih"),
+&"Jump01 - Begin": ExtResource("11_6qop4"),
+&"Jump01 - Land": ExtResource("12_km78l"),
+&"Run01_Backward": ExtResource("13_v447a"),
+&"Run01_BackwardLeft": ExtResource("14_3c3ic"),
+&"Run01_BackwardRight": ExtResource("15_abtri"),
+&"Run01_Forward": ExtResource("16_nvkvw"),
+&"Run01_ForwardLeft": ExtResource("17_wy7bf"),
+&"Run01_ForwardRight": ExtResource("18_of3e5"),
+&"Run01_Left": ExtResource("19_bskuj"),
+&"Run01_Right": ExtResource("20_is11r"),
+&"Sprint01_Forward": ExtResource("21_6oobh"),
+&"Sprint01_ForwardLeft": ExtResource("22_iw52j"),
+&"Sprint01_ForwardRight": ExtResource("23_70pgm"),
+&"Sprint01_Left": ExtResource("24_vde2o"),
+&"Sprint01_Right": ExtResource("25_ntesv"),
+&"Talk01": ExtResource("26_u81v3"),
+&"Turn01_Left": ExtResource("27_7mgnq"),
+&"Turn01_Right": ExtResource("28_pr31v"),
+&"Walk01_Backward": ExtResource("29_nxvyj"),
+&"Walk01_BackwardLeft": ExtResource("30_nkjwp"),
+&"Walk01_BackwardRight": ExtResource("31_gymre"),
+&"Walk01_Forward": ExtResource("32_lufy3"),
+&"Walk01_ForwardLeft": ExtResource("33_p248x"),
+&"Walk01_ForwardRight": ExtResource("34_rlild"),
+&"Walk01_Left": ExtResource("35_cqtoq"),
+&"Walk01_Right": ExtResource("36_35hf2")
+}
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0srn8"]
+properties/0/path = NodePath(".:rotation")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:position")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("AnimationPlayer:current_animation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D" unique_id=869152986 node_paths=PackedStringArray("_cameraManager", "AnimTree")]
+script = ExtResource("1_acf7d")
+_cameraManager = NodePath("CameraManager")
+AnimTree = NodePath("AnimationTree")
+
+[node name="InteractionPrompt" parent="." unique_id=1015414226 instance=ExtResource("2_glpru")]
+
+[node name="Node3D" type="Node" parent="." unique_id=1104317118 node_paths=PackedStringArray("_currentHud")]
+script = ExtResource("3_5iyaj")
+_currentHud = NodePath("../InteractionPrompt")
+
+[node name="CameraManager" type="Node" parent="." unique_id=624761217]
+script = ExtResource("36_s2pui")
+_cameraName = &"CameraMain"
+
+[node name="CameraMount" type="Node3D" parent="." unique_id=75973940 node_paths=PackedStringArray("_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("3_acf7d")
+_target = NodePath("../Godot测试角色模型&动画/Rig_deform/GeneralSkeleton/BoneAttachment3D")
+Id = &"PlayerMainCamera"
+Fov = 85.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=851914787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9152893, 0)
+shape = SubResource("CapsuleShape3D_dq2sv")
+
+[node name="Godot测试角色模型&动画" parent="." unique_id=1113870861 instance=ExtResource("2_s2pui")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="GeneralSkeleton" parent="Godot测试角色模型&动画/Rig_deform" parent_id_path=PackedInt32Array(1113870861, 274677351) index="0" unique_id=842998771]
+bones/1/position = Vector3(0.00036860857, 0.9404475, 0.02854862)
+bones/1/rotation = Quaternion(0.019765602, -0.053425126, -0.0067179794, 0.9983537)
+bones/2/rotation = Quaternion(0.0039921403, 0.0048175156, 0.006812707, 0.9999573)
+bones/3/rotation = Quaternion(0.036996774, -0.021297675, 0.023733458, 0.99880654)
+bones/4/rotation = Quaternion(0.12738708, 0.119361654, -0.027171213, 0.98426986)
+bones/5/rotation = Quaternion(-0.16266538, -0.045502085, -0.002878377, 0.9856274)
+bones/6/rotation = Quaternion(1.0107781e-05, 0.7071069, 0.70710665, 9.568689e-06)
+bones/7/rotation = Quaternion(0.52384865, 0.47989953, 0.50882316, -0.48618737)
+bones/8/rotation = Quaternion(-0.08985834, 0.810288, -0.572334, -0.088276125)
+bones/9/rotation = Quaternion(0.27897844, -0.66690344, 0.27831993, 0.63241524)
+bones/10/rotation = Quaternion(-0.031684205, 0.6614628, -0.1899099, 0.724843)
+bones/12/rotation = Quaternion(0.072449505, 0.010690655, 0.0024447294, 0.99731183)
+bones/13/rotation = Quaternion(0.18745823, 0.027505115, -0.004685513, 0.98187625)
+bones/14/rotation = Quaternion(0.18794961, 0.02373142, -0.0069167493, 0.9818676)
+bones/15/rotation = Quaternion(0.050863795, 0.004170159, 0.00032626922, 0.9986969)
+bones/16/rotation = Quaternion(0.1788201, 0.019245906, -0.014899133, 0.9835807)
+bones/17/rotation = Quaternion(0.17962383, 0.015581713, -0.007839187, 0.98358077)
+bones/18/rotation = Quaternion(0.009554211, -0.0001972994, 0.0002904648, 0.9999543)
+bones/19/rotation = Quaternion(0.168613, 0.0023592247, 0.0018645164, 0.98567784)
+bones/20/rotation = Quaternion(0.16831325, 0.0040958375, 0.009657064, 0.98567784)
+bones/21/rotation = Quaternion(0.024873303, 0.0003217585, -0.00014234333, 0.9996906)
+bones/22/rotation = Quaternion(0.17313492, 0.010066516, 0.0004656433, 0.9848466)
+bones/23/rotation = Quaternion(0.17290266, 0.0021025008, 0.013324945, 0.98484653)
+bones/24/rotation = Quaternion(-0.15835764, 0.7491795, 0.1984709, 0.6117698)
+bones/25/rotation = Quaternion(0.049480956, 0.01917898, 0.0025035057, 0.99858785)
+bones/26/rotation = Quaternion(0.04922292, 0.019966405, 0.0009947122, 0.99858785)
+bones/27/rotation = Quaternion(0.5119523, -0.49040663, -0.5093578, -0.48781252)
+bones/28/rotation = Quaternion(0.06116671, 0.8295441, -0.5169628, 0.20215034)
+bones/29/rotation = Quaternion(0.24105525, 0.6795501, -0.24092552, 0.64966065)
+bones/30/rotation = Quaternion(0.03554584, -0.6436872, 0.15069208, 0.7494634)
+bones/32/rotation = Quaternion(0.072450966, -0.010689865, -0.0024446289, 0.9973117)
+bones/33/rotation = Quaternion(0.1874606, -0.027505634, 0.004685707, 0.9818758)
+bones/34/rotation = Quaternion(0.18795012, -0.02373164, 0.006916806, 0.9818675)
+bones/35/rotation = Quaternion(0.050914697, -0.0041734143, -0.00032655525, 0.9986943)
+bones/36/rotation = Quaternion(0.17882086, -0.019246183, 0.014899279, 0.9835806)
+bones/37/rotation = Quaternion(0.17962411, -0.015581573, 0.007839276, 0.98358077)
+bones/38/rotation = Quaternion(0.00955561, 0.00019817585, -0.00029052256, 0.9999543)
+bones/39/rotation = Quaternion(0.168806, -0.0023619097, -0.0018665238, 0.9856448)
+bones/40/rotation = Quaternion(0.16831377, -0.0040958794, -0.009657091, 0.98567766)
+bones/41/rotation = Quaternion(0.024874635, -0.00032093804, 0.00014246252, 0.99969053)
+bones/42/rotation = Quaternion(0.1731776, -0.010068937, -0.000465668, 0.9848391)
+bones/43/rotation = Quaternion(0.17290266, -0.0021023815, -0.013324831, 0.98484653)
+bones/44/rotation = Quaternion(-0.1313855, -0.61014247, -0.241652, 0.743013)
+bones/45/rotation = Quaternion(0.09476829, -0.03673262, -0.00479356, 0.9948099)
+bones/46/rotation = Quaternion(0.09427296, -0.03823993, -0.0019050904, 0.99480987)
+bones/47/rotation = Quaternion(0.040742546, 0.17292623, 0.98309, -0.04439281)
+bones/48/rotation = Quaternion(0.006392876, 0.96979356, -0.24384356, 0.0003191709)
+bones/49/rotation = Quaternion(0.026866635, 0.63976926, -0.7648909, 0.070110194)
+bones/50/rotation = Quaternion(1.7508837e-07, 1, -6.556511e-07, 3.6959463e-08)
+bones/51/rotation = Quaternion(0.009171627, 0.04974866, 0.9986158, 0.0144063365)
+bones/51/scale = Vector3(0.99999887, 1.0000019, 0.99999934)
+bones/52/rotation = Quaternion(-0.004988838, 0.9805808, -0.19605166, -0.00030446233)
+bones/52/scale = Vector3(0.99999994, 1.0000001, 0.99999857)
+bones/53/rotation = Quaternion(-0.042842355, 0.57806355, -0.8098711, -0.090088435)
+bones/53/scale = Vector3(0.9999983, 1.000012, 0.99998796)
+bones/54/rotation = Quaternion(-5.2153887e-08, 1, 2.5033953e-06, 1.780682e-07)
+bones/55/position = Vector3(0.00060220895, 1.0236502, 0.038373906)
+bones/55/rotation = Quaternion(0.025315318, -0.048759233, 0.0012362173, 0.998489)
+
+[node name="HumanM_BodyMesh_001" parent="Godot测试角色模型&动画/Rig_deform/GeneralSkeleton" index="1" unique_id=137638703]
+visible = false
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Godot测试角色模型&动画/Rig_deform/GeneralSkeleton" index="2" unique_id=1130369695]
+transform = Transform3D(0.9996392, -0.022531407, 0.014629856, 0.023157291, 0.9987577, -0.04412353, -0.013617523, 0.04444641, 0.9989189, -0.012950591, 1.5584326, 0.09828316)
+bone_name = "Head"
+bone_idx = 5
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1950894331]
+root_node = NodePath("../Godot测试角色模型&动画")
+tree_root = SubResource("AnimationNodeStateMachine_gvg86")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Move/Blend/blend_amount = 0.0
+parameters/Move/PosA/blend_position = Vector2(-0.19459462, 0.69418955)
+parameters/Move/PosB/blend_position = Vector2(0, 0)
+parameters/Run/Blend/blend_amount = 0.0
+parameters/Run/PosA/blend_position = Vector2(0, 0)
+parameters/Run/PosB/blend_position = Vector2(0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=412028027]
+root_node = NodePath("../Godot测试角色模型&动画")
+libraries/Player = SubResource("AnimationLibrary_hd1ga")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1341708544]
+replication_config = SubResource("SceneReplicationConfig_0srn8")
+
+[editable path="Godot测试角色模型&动画"]

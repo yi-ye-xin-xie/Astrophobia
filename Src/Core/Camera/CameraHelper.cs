@@ -5,28 +5,28 @@ namespace Astrophobia.Camera;
 
 public partial class CameraHelper : Node
 {
-    private static Dictionary<StringName, CameraRig> CameraRigs = [];
+    private static Dictionary<StringName, CameraMount> CameraMounts = [];
 
-    public static void Register(StringName id, CameraRig rig)
+    public static void Register(StringName id, CameraMount mount)
     {
-        CameraRigs[id] = rig;
+        CameraMounts[id] = mount;
     }
 
     public static void Unregister(StringName id)
     {
-        CameraRigs.Remove(id);
+        CameraMounts.Remove(id);
     }
 
-    public static CameraRig GetRig(StringName id)
+    public static CameraMount GetMount(StringName id)
     {
-        if (!CameraRigs.TryGetValue(id, out CameraRig rig)) return null;
-        if (!IsInstanceValid(rig))
+        if (!CameraMounts.TryGetValue(id, out CameraMount mount)) return null;
+        if (!IsInstanceValid(mount))
         {
-            CameraRigs.Remove(id);
+            CameraMounts.Remove(id);
             return null;
         }
 
-        return rig;
+        return mount;
     }
 }
 

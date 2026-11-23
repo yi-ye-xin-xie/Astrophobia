@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using Astrophobia.Core.FiniteStateMachine;
 
 namespace Astrophobia.Player;
 public partial class Idle : GroundedBase

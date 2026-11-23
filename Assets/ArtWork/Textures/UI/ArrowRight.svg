@@ -1,0 +1,15 @@
+<!--
+  ArrowRight.svg - 交互系统“当前活跃项”指示箭头（平滑描边版）
+  描边折线，miter 尖角 + butt 平头端，无圆角。
+  设计尺寸 13x18，文件按 2 倍输出：width/height = 26x36，viewBox = 13x18。
+  颜色保持 #ffffff，运行时用 modulate 上色。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="36" viewBox="0 0 13 18">
+  <path d="M0.881 1.016 L10.881 9.016 L0.881 17.016"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2.5"
+        stroke-linecap="butt"
+        stroke-linejoin="miter"
+        stroke-miterlimit="4"/>
+</svg>

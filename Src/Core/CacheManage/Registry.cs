@@ -16,7 +16,6 @@ namespace Astrophobia.GameData
             _factories[id] = factory;
         }
 
-
         public T Create(StringName id)
         {
             if (!_factories.TryGetValue(id, out var factory))
